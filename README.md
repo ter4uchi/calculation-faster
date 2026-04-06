@@ -1,75 +1,56 @@
-# Nuxt Minimal Starter
+# シンプル けいさん ドリル
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+四則演算（たし算・ひき算・かけ算・わり算）の計算ドリルWebアプリです。3段階の難易度で15問ずつ出題され、タイムと正答数を記録します。
 
-## Setup
+## 技術スタック
 
-Make sure to install dependencies:
+- [Nuxt](https://nuxt.com/) 4 / Vue 3
+- [Tailwind CSS](https://tailwindcss.com/)
+- TypeScript
+
+## セットアップ
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## 開発
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+`http://localhost:3000` で開発サーバーが起動します。
 
-Build the application for production:
+## ビルド・デプロイ
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run generate
 ```
 
-Locally preview production build:
+`docs/` ディレクトリに静的ファイルが生成されます（GitHub Pages 向け）。
 
-```bash
-# npm
-npm run preview
+## プロジェクト構成
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+```
+app/
+├── pages/
+│   ├── index.vue              # トップページ（難易度選択・演算メニュー）
+│   ├── addition/              # たし算
+│   ├── subtraction/           # ひき算
+│   ├── multiplication/        # かけ算
+│   └── division/              # わり算
+│       ├── index.vue          # 問題ページ
+│       └── result.vue         # 結果ページ
+└── composables/
+    ├── useGenerateQuestion.ts # 問題生成ロジック
+    └── useDrillResult.ts      # 結果の状態管理
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## 難易度
+
+| 難易度 | たし算・ひき算 | かけ算・わり算 |
+| --- | --- | --- |
+| かんたん | 1〜9 | 1〜9 |
+| ふつう | 0〜19 | 1〜19 |
+| むずかしい | 0〜99 | 1〜99 |
